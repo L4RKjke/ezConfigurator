@@ -655,74 +655,11 @@
         {
             "id": "ft-vtx-sma-4w",
             "name": "FT VTX SMA 4W",
-            "photo": null,
+            "photo": "photos/ft-vtx-sma-4w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
                 "description": "FT VTX SMA 4W",
-                "version": "1.0",
-                "vtx_table": {
-                    "bands_list": [
-                        {
-                            "name": "BOSCAM_A",
-                            "letter": "",
-                            "is_factory_band": false,
-                            "frequencies": [
-                                2700,
-                                2720,
-                                2740,
-                                2760,
-                                2780,
-                                2800,
-                                2820,
-                                2840
-                            ]
-                        },
-                        {
-                            "name": "BOSCAM_B",
-                            "letter": "",
-                            "is_factory_band": false,
-                            "frequencies": [
-                                2860,
-                                2880,
-                                2900,
-                                2920,
-                                2940,
-                                2960,
-                                2980,
-                                3000
-                            ]
-                        }
-                    ],
-                    "powerlevels_list": [
-                        {
-                            "value": 9,
-                            "label": "0"
-                        },
-                        {
-                            "value": 25,
-                            "label": "25"
-                        },
-                        {
-                            "value": 2000,
-                            "label": "2W"
-                        },
-                        {
-                            "value": 4000,
-                            "label": "4W"
-                        }
-                    ]
-                }
-            }
-        },
-        {
-            "id": "ft-vtx-4w",
-            "name": "FT VTX 4W",
-            "photo": null,
-            "vtx_band": 1,
-            "vtx_channel": 1,
-            "table": {
-                "description": "FT VTX 4W",
                 "version": "1.0",
                 "vtx_table": {
                     "bands_list": [
@@ -779,9 +716,53 @@
             }
         },
         {
+            "id": "ft-vtx-4w",
+            "name": "FT VTX 4W",
+            "photo": null,
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "FT VTX 4W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND_A",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1680,
+                                1720,
+                                1760,
+                                1800,
+                                1840,
+                                1880,
+                                1920,
+                                1960
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25"
+                        },
+                        {
+                            "value": 800,
+                            "label": "800"
+                        },
+                        {
+                            "value": 6000,
+                            "label": "6W"
+                        }
+                    ]
+                }
+            }
+        },
+        {
             "id": "flytofpv-f10-4-5w",
             "name": "FlytoFPV F10 4.5W",
-            "photo": null,
+            "photo": "photos/flytofpv-f10-4-5w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -825,7 +806,7 @@
         {
             "id": "beastfpv-1-7-2-3-vtx-10w",
             "name": "BEASTFPV 1.7-2.3 VTX 10W",
-            "photo": null,
+            "photo": "photos/beastfpv-1-7-2-3-vtx-10w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -914,7 +895,7 @@
         {
             "id": "rush-xspan-3-1g-3-8g-5w",
             "name": "Rush XSPAN 3.1G-3.8G 5W",
-            "photo": null,
+            "photo": "photos/rush-xspan-3-1g-3-8g-5w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -1007,7 +988,7 @@
         {
             "id": "rush-3-3g-2w",
             "name": "Rush 3.3G 2W",
-            "photo": null,
+            "photo": "photos/rush-3-3g-2w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -1055,7 +1036,7 @@
         {
             "id": "beastfpv-tx3842-10w",
             "name": "BEASTFPV TX3842 10W",
-            "photo": null,
+            "photo": "photos/beastfpv-tx3842-10w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -1144,7 +1125,7 @@
         {
             "id": "rush-xspan-6-1g-7-2g-3w",
             "name": "Rush XSPAN 6.1G-7.2G 3W",
-            "photo": null,
+            "photo": "photos/rush-xspan-6-1g-7-2g-3w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -1297,7 +1278,7 @@
         {
             "id": "skyzone-vt7550-cnc-7-5g-5w",
             "name": "SKYZONE VT7550 CNC 7.5G 5W",
-            "photo": null,
+            "photo": "photos/skyzone-vt7550-cnc-7-5g-5w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
@@ -1446,6 +1427,118 @@
                         {
                             "value": 600,
                             "label": "5W"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "skyzone-vt8350-8-3g-5w",
+            "name": "SKYZONE VT8350 8.3G 5W",
+            "photo": "photos/skyzone-vt8350-8-3g-5w.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "SKYZONE VT8350 8.3G 5W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "A_BAND",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                7520,
+                                7540,
+                                7560,
+                                7580,
+                                7600,
+                                7620,
+                                7640,
+                                7660
+                            ]
+                        },
+                        {
+                            "name": "b_BAND",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                7680,
+                                7700,
+                                7720,
+                                7740,
+                                7760,
+                                7780,
+                                7800,
+                                7820
+                            ]
+                        },
+                        {
+                            "name": "C_BAND",
+                            "letter": "C",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                7840,
+                                7860,
+                                7880,
+                                7900,
+                                7920,
+                                7940,
+                                7960,
+                                7980
+                            ]
+                        },
+                        {
+                            "name": "d_BAND",
+                            "letter": "D",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                8000,
+                                8020,
+                                8040,
+                                8060,
+                                8080,
+                                8100,
+                                8120,
+                                8140
+                            ]
+                        },
+                        {
+                            "name": "E_BAND",
+                            "letter": "E",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                8160,
+                                8180,
+                                8200,
+                                8220,
+                                8240,
+                                8260,
+                                8280,
+                                8300
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25"
+                        },
+                        {
+                            "value": 100,
+                            "label": "200"
+                        },
+                        {
+                            "value": 200,
+                            "label": "500"
+                        },
+                        {
+                            "value": 400,
+                            "label": "3W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "MAX"
                         }
                     ]
                 }
