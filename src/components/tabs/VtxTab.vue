@@ -82,60 +82,69 @@
                                 />
                             </div>
 
-                            <!-- Фото и превью таблицы одинаковой высоты -->
-                            <div v-if="selectedCatalogEntry" class="flex flex-wrap items-stretch gap-4">
-                                <img
-                                    v-if="selectedCatalogPhoto"
-                                    :src="selectedCatalogPhoto"
-                                    :alt="selectedCatalogEntry?.name"
-                                    class="h-36 w-auto max-w-xs object-contain rounded-md border border-(--ui-border)"
-                                />
+                                <!-- Фото и превью таблицы: высота по содержимому, фото задаёт высоту, таблица не выше 36 -->
+                                <div v-if="selectedCatalogEntry" class="flex flex-wrap items-stretch gap-4">
+                                    <img
+                                        v-if="selectedCatalogPhoto"
+                                        :src="selectedCatalogPhoto"
+                                        :alt="selectedCatalogEntry?.name"
+                                        class="h-36 w-auto max-w-xs object-contain rounded-md border border-(--ui-border)"
+                                    />
 
-                                <div class="h-36 min-w-0 flex-1 overflow-auto rounded-md border border-(--ui-border)">
-                                    <table v-if="previewBands.length" class="w-full border-collapse text-xs">
-                                        <thead class="sticky top-0 bg-(--ui-bg)">
-                                            <tr>
-                                                <th class="px-2 py-1 text-left font-semibold">Полоса</th>
-                                                <th class="px-2 py-1 text-center font-semibold">Бук.</th>
-                                                <th
-                                                    v-for="ch in previewChannelIndexes"
-                                                    :key="'pv-hdr-' + ch"
-                                                    class="px-2 py-1 text-center font-semibold"
+                                    <div
+                                        v-if="previewBands.length"
+                                        class="max-h-36 min-w-0 flex-1 overflow-auto rounded-md border border-(--ui-border)"
+                                    >
+                                        <table class="w-full border-collapse text-xs">
+                                            <thead class="sticky top-0 bg-(--ui-bg)">
+                                                <tr>
+                                                    <th class="px-2 py-1 text-left font-semibold">Полоса</th>
+                                                    <th class="px-2 py-1 text-center font-semibold">Бук.</th>
+                                                    <th
+                                                        v-for="ch in previewChannelIndexes"
+                                                        :key="'pv-hdr-' + ch"
+                                                        class="px-2 py-1 text-center font-semibold"
+                                                    >
+                                                        {{ ch }}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr
+                                                    v-for="(band, bi) in previewBands"
+                                                    :key="'pv-band-' + bi"
+                                                    class="border-t border-(--ui-border)"
                                                 >
-                                                    {{ ch }}
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr
-                                                v-for="(band, bi) in previewBands"
-                                                :key="'pv-band-' + bi"
-                                                class="border-t border-(--ui-border)"
-                                            >
-                                                <td class="px-2 py-1 whitespace-nowrap">{{ band.name }}</td>
-                                                <td class="px-2 py-1 text-center">{{ band.letter }}</td>
-                                                <td
-                                                    v-for="ch in previewChannelIndexes"
-                                                    :key="'pv-' + bi + '-' + ch"
-                                                    class="px-2 py-1 text-center tabular-nums"
-                                                >
-                                                    {{ previewFreq(band.frequencies, ch) }}
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                    <div v-else class="p-2 text-xs text-dimmed">
+                                                    <td class="px-2 py-1 whitespace-nowrap">{{ band.name }}</td>
+                                                    <td class="px-2 py-1 text-center">{{ band.letter }}</td>
+                                                    <td
+                                                        v-for="ch in previewChannelIndexes"
+                                                        :key="'pv-' + bi + '-' + ch"
+                                                        class="px-2 py-1 text-center tabular-nums"
+                                                    >
+                                                        {{ previewFreq(band.frequencies, ch) }}
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div
+                                        v-else
+                                        class="min-w-0 flex-1 rounded-md border border-dashed border-(--ui-border) px-3 py-2 text-xs text-dimmed"
+                                    >
                                         В этой модели нет таблицы частот
                                     </div>
                                 </div>
-                            </div>
 
-                            <div
-                                v-else
-                                class="h-48 w-full flex items-center justify-center rounded-md border border-dashed border-(--ui-border) text-xs text-dimmed"
-                            >
-                                Выберите модель, чтобы увидеть фото и таблицу частот
-                            </div>
+                                <!-- Модель не выбрана: компактная заглушка -->
+                                <div
+                                    v-else
+                                    class="w-full rounded-md border border-dashed border-(--ui-border) px-3 py-2 text-center text-xs text-dimmed"
+                                >
+                                    Выберите модель, чтобы увидеть фото и таблицу частот
+                                </div>
+
                         </div>
                     </UiBox>
                 </div>
