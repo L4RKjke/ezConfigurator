@@ -1772,12 +1772,24 @@
                                 4080,
                                 0,
                                 0,
-                                0,
                                 0
                             ]
                         }
                     ],
-                    "powerlevels_list": []
+                    "powerlevels_list": [
+                        {
+                            "value": 1,
+                            "label": "MIN"
+                        },
+                        {
+                            "value": 2,
+                            "label": "MID"
+                        },
+                        {
+                            "value": 3,
+                            "label": "MAX"
+                        }
+                    ]
                 }
             }
         },
@@ -1868,7 +1880,20 @@
                             ]
                         }
                     ],
-                    "powerlevels_list": []
+                    "powerlevels_list": [
+                        {
+                            "value": 1,
+                            "label": "MIN"
+                        },
+                        {
+                            "value": 2,
+                            "label": "MID"
+                        },
+                        {
+                            "value": 3,
+                            "label": "MAX"
+                        }
+                    ]
                 }
             }
         },
