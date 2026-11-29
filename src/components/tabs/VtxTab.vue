@@ -191,7 +191,7 @@
                             <UInputNumber
                                 v-model="vtxConfig.vtx_pit_mode_frequency"
                                 :min="0"
-                                :max="5999"
+                                :max="12000"
                                 :step="1"
                                 :format-options="{ useGrouping: false }"
                                 size="xs"
