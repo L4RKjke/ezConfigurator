@@ -24,6 +24,121 @@
                     </UiBox>
                 </div>
 
+                <!-- VTX Catalog (наверху, на всю ширину) -->
+                <div v-show="vtxSupported" class="w-full">
+                    <UiBox :title="$t('vtxCatalog')" type="neutral" class="w-full">
+                        <div class="flex flex-col gap-4">
+                            <!-- Фильтры, выбор модели и кнопки в одну строку -->
+                            <div class="flex flex-wrap items-end gap-3">
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-xs" v-html="$t('vtxCatalogSearch')"></span>
+                                    </div>
+                                    <UInput
+                                        v-model="catalogSearch"
+                                        :placeholder="$t('vtxCatalogSearchPlaceholder')"
+                                        class="w-56"
+                                    />
+                                </div>
+
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-xs" v-html="$t('vtxCatalogRange')"></span>
+                                        <HelpIcon :text="$t('vtxCatalogRangeHelp')" />
+                                    </div>
+                                    <USelect
+                                        v-model="catalogRangeFilter"
+                                        :items="catalogRangeOptions"
+                                        class="w-32"
+                                    />
+                                </div>
+
+                                <div class="flex flex-col gap-1">
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-xs" v-html="$t('vtxCatalogSelectModel')"></span>
+                                        <HelpIcon :text="$t('vtxCatalogHelp')" />
+                                    </div>
+                                    <USelect
+                                        v-model="selectedCatalogId"
+                                        :items="filteredCatalogOptions"
+                                        :placeholder="$t('vtxCatalogSelectModel')"
+                                        class="w-64"
+                                    />
+                                </div>
+
+                                <UButton
+                                    label="Сбросить фильтры"
+                                    icon="i-lucide-rotate-ccw"
+                                    variant="soft"
+                                    class="w-fit"
+                                    @click="resetCatalogFilters"
+                                />
+
+                                <UButton
+                                    :label="$t('vtxCatalogApply')"
+                                    :disabled="!selectedCatalogEntry || isSaving || importBusy"
+                                    class="w-fit"
+                                    @click="applyCatalog"
+                                />
+                            </div>
+
+                            <!-- Фото и превью таблицы одинаковой высоты -->
+                            <div v-if="selectedCatalogEntry" class="flex flex-wrap items-stretch gap-4">
+                                <img
+                                    v-if="selectedCatalogPhoto"
+                                    :src="selectedCatalogPhoto"
+                                    :alt="selectedCatalogEntry?.name"
+                                    class="h-48 w-auto max-w-xs object-contain rounded-md border border-(--ui-border)"
+                                />
+
+                                <div class="h-48 min-w-0 flex-1 overflow-auto rounded-md border border-(--ui-border)">
+                                    <table v-if="previewBands.length" class="w-full border-collapse text-xs">
+                                        <thead class="sticky top-0 bg-(--ui-bg)">
+                                            <tr>
+                                                <th class="px-2 py-1 text-left font-semibold">Полоса</th>
+                                                <th class="px-2 py-1 text-center font-semibold">Бук.</th>
+                                                <th
+                                                    v-for="ch in previewChannelIndexes"
+                                                    :key="'pv-hdr-' + ch"
+                                                    class="px-2 py-1 text-center font-semibold"
+                                                >
+                                                    {{ ch }}
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr
+                                                v-for="(band, bi) in previewBands"
+                                                :key="'pv-band-' + bi"
+                                                class="border-t border-(--ui-border)"
+                                            >
+                                                <td class="px-2 py-1 whitespace-nowrap">{{ band.name }}</td>
+                                                <td class="px-2 py-1 text-center">{{ band.letter }}</td>
+                                                <td
+                                                    v-for="ch in previewChannelIndexes"
+                                                    :key="'pv-' + bi + '-' + ch"
+                                                    class="px-2 py-1 text-center tabular-nums"
+                                                >
+                                                    {{ previewFreq(band.frequencies, ch) }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div v-else class="p-2 text-xs text-dimmed">
+                                        В этой модели нет таблицы частот
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                v-else
+                                class="h-48 w-full flex items-center justify-center rounded-md border border-dashed border-(--ui-border) text-xs text-dimmed"
+                            >
+                                Выберите модель, чтобы увидеть фото и таблицу частот
+                            </div>
+                        </div>
+                    </UiBox>
+                </div>
                 <!-- Configuration Panel -->
                 <UiBox
                     v-show="vtxSupported"
@@ -52,7 +167,7 @@
                             <UInputNumber
                                 v-model="vtxConfig.vtx_frequency"
                                 :min="64"
-                                :max="5999"
+                                :max="12000"
                                 :step="1"
                                 :format-options="{ useGrouping: false }"
                                 size="xs"
@@ -189,70 +304,6 @@
                         </SettingRow>
                     </div>
                 </UiBox>
-                <!-- VTX Catalog -->
-                <div v-show="vtxSupported" class="w-full">
-                    <UiBox :title="$t('vtxCatalog')" type="neutral" class="w-full">
-                        <div class="flex flex-wrap items-stretch gap-4">
-                            <!-- Левая колонка: фильтры и кнопка друг под другом -->
-                            <div class="flex flex-col gap-3">
-                                <div class="flex flex-col gap-1">
-                                    <div class="flex items-center gap-1">
-                                        <span class="text-xs" v-html="$t('vtxCatalogSearch')"></span>
-                                    </div>
-                                    <UInput
-                                        v-model="catalogSearch"
-                                        :placeholder="$t('vtxCatalogSearchPlaceholder')"
-                                        class="w-64"
-                                    />
-                                </div>
-
-                                <div class="flex flex-col gap-1">
-                                    <div class="flex items-center gap-1">
-                                        <span class="text-xs" v-html="$t('vtxCatalogRange')"></span>
-                                        <HelpIcon :text="$t('vtxCatalogRangeHelp')" />
-                                    </div>
-                                    <USelect
-                                        v-model="catalogRangeFilter"
-                                        :items="catalogRangeOptions"
-                                        :placeholder="$t('vtxCatalogRangeAll')"
-                                        class="w-32"
-                                    />
-                                </div>
-
-                                <!-- Выбор модели -->
-                                <div class="flex flex-col gap-1">
-                                    <div class="flex items-center gap-1">
-                                        <span class="text-xs" v-html="$t('vtxCatalogSelectModel')"></span>
-                                        <HelpIcon :text="$t('vtxCatalogHelp')" />
-                                    </div>
-                                    <USelect
-                                        v-model="selectedCatalogId"
-                                        :items="filteredCatalogOptions"
-                                        :placeholder="$t('vtxCatalogSelectModel')"
-                                        class="w-64"
-                                    />
-                                </div>
-
-                                <UButton
-                                    :label="$t('vtxCatalogApply')"
-                                    :disabled="!selectedCatalogEntry || isSaving || importBusy"
-                                    class="w-fit"
-                                    @click="applyCatalog"
-                                />
-                            </div>
-                            <div
-                                v-if="selectedCatalogPhoto"
-                                class="self-stretch shrink-0 flex items-center"
-                            >
-                                <img
-                                    :src="selectedCatalogPhoto"
-                                    :alt="selectedCatalogEntry?.name"
-                                    class="h-full w-auto max-w-full max-h-64 object-contain rounded-md border border-(--ui-border)"
-                                />
-                            </div>
-                        </div>
-                    </UiBox>
-                </div>
 
                 <!-- VTX Table -->
                 <div class="w-full max-w-full overflow-x-auto">
@@ -364,7 +415,7 @@
                                                 :model-value="getBandChannelFreq(bandIdx, chIdx)"
                                                 @update:model-value="setBandChannelFreq(bandIdx, chIdx, $event)"
                                                 :min="0"
-                                                :max="5999"
+                                                :max="12000"
                                                 :step="1"
                                                 :format-options="{ useGrouping: false }"
                                                 size="xs"
@@ -582,34 +633,39 @@ export default defineComponent({
             onVtxTableChange,
         } = useVtx();
         const { entries: catalogEntries, photoUrl } = useVtxCatalog();
- 
+
         const selectedCatalogId = ref<string | null>(null);
 
         // Диапазоны частот: MHz-границы подобраны так, чтобы покрывать
         // реальные частоты соответствующих диапазонов (5.8 — 5000..6000 и т.д.)
         const FREQUENCY_RANGES = [
             { id: "1.2", label: "1.2 ГГц", min: 1000, max: 1300 },
-            { id: "1.5", label: "1.5 ГГц", min: 1350, max: 1750 },
+            { id: "1.5", label: "1.5 ГГц", min: 1350, max: 2300 },
             { id: "2.4", label: "2.4 ГГц", min: 2300, max: 2550 },
-            { id: "3.3", label: "3.3 ГГц", min: 3000, max: 3500 },
-            { id: "3.7", label: "3.7 ГГц", min: 3520, max: 4500 },
+            { id: "3.3", label: "3.3 ГГц", min: 2550, max: 3500 },
+            { id: "3.7", label: "3.7 ГГц", min: 3500, max: 4500 },
             { id: "4.9", label: "4.9 ГГц", min: 4500, max: 5000 },
             { id: "5.8", label: "5.8 ГГц", min: 5000, max: 6000 },
-            { id: "7.2", label: "7.2 ГГц", min: 6000, max: 8000 },
+            { id: "7.2", label: "7.2 ГГц", min: 6000, max: 7500 },
+            { id: "10", label: "10 ГГц", min: 7500, max: 12000 },
         ];
 
-        const catalogSearch = ref("");
-        const catalogRangeFilter = ref<string | null>(null);
+        const ANY_RANGE = "any";
 
-        // Показываем только те диапазоны, частоты которых реально есть в каталоге
+        const catalogSearch = ref("");
+        const catalogRangeFilter = ref<string>(ANY_RANGE);
+
+        // Первый пункт — «Любая» (сброс фильтра по частоте), далее только диапазоны,
+        // частоты которых реально есть в каталоге
         const catalogRangeOptions = computed(() => {
             const hasFreq = (entry: VtxCatalogEntry, r: (typeof FREQUENCY_RANGES)[number]) =>
                 (entry.table?.vtx_table?.bands_list ?? []).some(band =>
                     (band.frequencies ?? []).some(f => f > 0 && f >= r.min && f < r.max),
                 );
-            return FREQUENCY_RANGES
+            const ranges = FREQUENCY_RANGES
                 .filter(r => catalogEntries.some(e => hasFreq(e, r)))
                 .map(r => ({ value: r.id, label: r.label }));
+            return [{ value: ANY_RANGE, label: "Любая" }, ...ranges];
         });
 
         const filteredCatalogEntries = computed(() => {
@@ -626,7 +682,6 @@ export default defineComponent({
                 return true;
             });
         });
-
         const filteredCatalogOptions = computed(() =>
             filteredCatalogEntries.value.map(e => ({ value: e.id, label: e.name })),
         );
@@ -638,6 +693,23 @@ export default defineComponent({
         const selectedCatalogPhoto = computed(
             () => (selectedCatalogEntry.value ? photoUrl(selectedCatalogEntry.value.photo) : null),
         );
+
+        // Превью таблицы выбранной модели
+        const previewBands = computed(() => selectedCatalogEntry.value?.table?.vtx_table?.bands_list ?? []);
+        const previewChannelIndexes = computed(() => {
+            const count = previewBands.value.reduce((max, band) => Math.max(max, band.frequencies.length), 0);
+            return Array.from({ length: count }, (_, i) => i + 1);
+        });
+
+        function previewFreq(freqs: number[] | undefined, ch: number): string {
+            const f = freqs?.[ch - 1] ?? 0;
+            return f > 0 ? String(f) : "—";
+        }
+
+        function resetCatalogFilters() {
+            catalogSearch.value = "";
+            catalogRangeFilter.value = ANY_RANGE;
+        }
 
         // Применяет таблицу выбранной модели через те же сеттеры, что и ручной ввод,
         // чтобы onVtxTableChange() и dirty-состояние отработали как обычно.
@@ -709,7 +781,6 @@ export default defineComponent({
         const vtxPortShown = computed(() =>
             mspVtx.value && vtxPortIdentifier.value === PORT_NONE ? osdPortIdentifier.value : vtxPortIdentifier.value,
         );
-
         // Only the fallback is locked: an MSP VTX with no port of its own rides
         // the OSD's UART, which is assigned on the OSD tab. A dedicated port
         // stays editable whatever the protocol.
@@ -1101,6 +1172,10 @@ export default defineComponent({
             filteredCatalogOptions,
             selectedCatalogEntry,
             selectedCatalogPhoto,
+            previewBands,
+            previewChannelIndexes,
+            previewFreq,
+            resetCatalogFilters,
             applyCatalog,
         };
     },
