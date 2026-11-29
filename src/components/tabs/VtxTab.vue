@@ -58,12 +58,14 @@
                                         <span class="text-xs" v-html="$t('vtxCatalogSelectModel')"></span>
                                         <HelpIcon :text="$t('vtxCatalogHelp')" />
                                     </div>
-                                    <USelect
-                                        v-model="selectedCatalogId"
-                                        :items="filteredCatalogOptions"
-                                        :placeholder="$t('vtxCatalogSelectModel')"
-                                        class="w-64"
-                                    />
+                                <USelect
+                                    :model-value="catalogSelectValue"
+                                    @update:model-value="onCatalogSelect"
+                                    :items="catalogSelectItems"
+                                    :placeholder="$t('vtxCatalogSelectModel')"
+                                    class="w-64"
+                                />
+
                                 </div>
 
                                 <UButton
@@ -695,6 +697,19 @@ export default defineComponent({
             filteredCatalogEntries.value.map(e => ({ value: e.id, label: e.name })),
         );
 
+        const CATALOG_NONE = "__none__";
+
+        const catalogSelectItems = computed(() => [
+            { value: CATALOG_NONE, label: "Не выбрано" },
+            ...filteredCatalogOptions.value,
+        ]);
+
+        const catalogSelectValue = computed(() => selectedCatalogId.value ?? CATALOG_NONE);
+
+        function onCatalogSelect(value: string) {
+            selectedCatalogId.value = value === CATALOG_NONE ? null : value;
+        }
+
         const selectedCatalogEntry = computed(
             () => catalogEntries.find(e => e.id === selectedCatalogId.value) ?? null,
         );
@@ -718,6 +733,7 @@ export default defineComponent({
         function resetCatalogFilters() {
             catalogSearch.value = "";
             catalogRangeFilter.value = ANY_RANGE;
+            selectedCatalogId.value = null;
         }
 
         // Применяет таблицу выбранной модели через те же сеттеры, что и ручной ввод,
@@ -1186,6 +1202,9 @@ export default defineComponent({
             previewFreq,
             resetCatalogFilters,
             applyCatalog,
+            catalogSelectItems,
+            catalogSelectValue,
+            onCatalogSelect,
         };
     },
 });
