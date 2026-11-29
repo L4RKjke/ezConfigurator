@@ -166,7 +166,7 @@
                 },
             ],
         },
-                {
+        {
             key: "programmer",
             title: "Программатор",
             items: [
