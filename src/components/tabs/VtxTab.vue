@@ -288,7 +288,7 @@
                     v-if="vtxPortAvailable"
                     :title="$t('vtxDeviceSetup')"
                     type="neutral"
-                    collapsible
+                    :collapsible="false"
                     class="w-full sm:w-fit"
                 >
                     <div class="flex flex-col gap-2">
