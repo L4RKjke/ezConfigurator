@@ -7,14 +7,14 @@
             color="error"
             variant="soft"
             icon="i-lucide-link-2-off"
-            size="lg"
+            size="sm"
             :loading="connecting"
             :title="disconnectLabel"
             @click="onDisconnectClick"
         >
             <span class="sidebar-connect__label">{{ disconnectLabel }}</span>
         </UButton>
-        <UFieldGroup v-else size="lg" orientation="horizontal" class="sidebar-connect__group w-full !flex">
+        <UFieldGroup v-else size="sm" orientation="horizontal" class="sidebar-connect__group w-full !flex">
             <UButton
                 class="sidebar-connect__main ez-link ez-link--connect"
                 block
@@ -332,23 +332,12 @@ export default defineComponent({
     .sidebar-connect__main {
         flex: 1 1 0 !important;
         min-width: 0;
-        font-size: 1.1rem;
-        padding-block: 0.9rem;
     }
 
     .sidebar-connect__label {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-    }
-
-    @keyframes sidebar-connect-hue {
-        from { filter: hue-rotate(-25deg); }
-        to { filter: hue-rotate(25deg); }
-    }
-
-    .sidebar-connect__main:not(:disabled) {
-        animation: sidebar-connect-hue 3s linear infinite;
     }
 
     @media (max-width: 1055px) {
