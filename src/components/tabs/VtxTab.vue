@@ -88,10 +88,10 @@
                                     v-if="selectedCatalogPhoto"
                                     :src="selectedCatalogPhoto"
                                     :alt="selectedCatalogEntry?.name"
-                                    class="h-48 w-auto max-w-xs object-contain rounded-md border border-(--ui-border)"
+                                    class="h-36 w-auto max-w-xs object-contain rounded-md border border-(--ui-border)"
                                 />
 
-                                <div class="h-48 min-w-0 flex-1 overflow-auto rounded-md border border-(--ui-border)">
+                                <div class="h-36 min-w-0 flex-1 overflow-auto rounded-md border border-(--ui-border)">
                                     <table v-if="previewBands.length" class="w-full border-collapse text-xs">
                                         <thead class="sticky top-0 bg-(--ui-bg)">
                                             <tr>
