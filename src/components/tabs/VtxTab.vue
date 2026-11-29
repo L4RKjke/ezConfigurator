@@ -646,8 +646,8 @@ export default defineComponent({
             { id: "3.7", label: "3.7 ГГц", min: 3500, max: 4500 },
             { id: "4.9", label: "4.9 ГГц", min: 4500, max: 5000 },
             { id: "5.8", label: "5.8 ГГц", min: 5000, max: 6000 },
-            { id: "7.2", label: "7.2 ГГц", min: 6000, max: 7500 },
-            { id: "10", label: "10 ГГц", min: 7500, max: 12000 },
+            { id: "7.2", label: "7.2 ГГц", min: 6000, max: 7600 },
+            { id: "8", label: "8+ ГГц", min: 7600, max: 12000 },
         ];
 
         const ANY_RANGE = "any";
