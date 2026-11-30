@@ -381,7 +381,6 @@ watch(
         state.selectedOsd,
         state.selectedMotor,
         state.selectedOther.GPS,
-        state.selectedOther.BARO,
         state.selectedOther.OPTICALFLOW,
     ],
     () => {
