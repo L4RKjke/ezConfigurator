@@ -279,7 +279,8 @@ function requiresSatisfied(o: EzBetaOption): boolean {
         case "OSD":
             return !!state.selectedOsd;
         case "GPS или BARO":
-            return !!(state.selectedOther.GPS || state.selectedOther.BARO);
+            // BARO есть в прошивке всегда → условие фактически всегда выполнено.
+            return true;
         case "GPS или OPTICALFLOW":
             return !!(state.selectedOther.GPS || state.selectedOther.OPTICALFLOW);
         case "CRSF":
