@@ -71,56 +71,83 @@
                 <USelect v-model="state.selectedMotor" :items="motorOptions" size="sm" class="max-w-xs" />
             </label>
 
-            <!-- ===== Компактные чекбоксы, как в обычном конфигураторе ===== -->
+            <!-- ===== Прочие настройки (всегда видимы) ===== -->
             <div>
                 <div class="text-sm font-semibold mb-1">Прочие настройки</div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-0.5">
                     <label
                         v-for="o in otherOptions"
                         :key="o.name"
-                        :title="o.name + ezBetaHintText(o)"
-                        class="flex items-center gap-1.5 text-xs cursor-pointer py-0.5 select-none"
+                        :title="optionTitle(o)"
+                        :class="[
+                            'flex items-center gap-1.5 text-xs py-0.5 select-none',
+                            isOptionDisabled(o) ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
+                        ]"
                     >
                         <input
                             type="checkbox"
                             v-model="state.selectedOther[o.name]"
+                            :disabled="isOptionDisabled(o)"
                             class="w-3.5 h-3.5 rounded border-default accent-primary flex-shrink-0"
                         />
                         <span class="truncate">{{ o.name }}</span>
                         <span v-if="o.introduced" class="text-[10px] text-muted">[new]</span>
+                        <span v-if="isOptionDisabled(o)" class="text-[10px] text-amber-500" aria-hidden="true">⚠</span>
                     </label>
                 </div>
             </div>
 
-            <div>
-                <div class="text-sm font-semibold mb-1">Экспертные настройки</div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-0.5">
-                    <label
-                        v-for="o in expertOptions"
-                        :key="o.name"
-                        :title="o.name + ezBetaHintText(o)"
-                        class="flex items-center gap-1.5 text-xs cursor-pointer py-0.5 select-none"
-                    >
-                        <input
-                            type="checkbox"
-                            v-model="state.selectedExpert[o.name]"
-                            class="w-3.5 h-3.5 rounded border-default accent-primary flex-shrink-0"
-                        />
-                        <span class="truncate">{{ o.name }}</span>
-                    </label>
-                </div>
+            <!-- ===== Сворачиваемый блок: экспертные + ENABLE-флаги ===== -->
+            <div class="border-t border-default pt-3">
+                <UButton
+                    size="xs"
+                    variant="outline"
+                    :icon="showExpert ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+                    @click="showExpert = !showExpert"
+                >
+                    {{ showExpert ? "Скрыть экспертные настройки" : "Показать экспертные настройки" }}
+                </UButton>
             </div>
 
-            <div>
-                <div class="flex items-center gap-3 mb-2">
-                    <span class="text-sm font-semibold">ENABLE-флаги</span>
-                    <UButton size="xs" variant="outline" @click="addCustomFlag">+ ENABLE-флаг</UButton>
+            <div v-if="showExpert" class="flex flex-col gap-3">
+                <div>
+                    <div class="text-sm font-semibold mb-1">Экспертные настройки</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-0.5">
+                        <label
+                            v-for="o in expertOptions"
+                            :key="o.name"
+                            :title="optionTitle(o)"
+                            :class="[
+                                'flex items-center gap-1.5 text-xs py-0.5 select-none',
+                                isOptionDisabled(o) ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
+                            ]"
+                        >
+                            <input
+                                type="checkbox"
+                                v-model="state.selectedExpert[o.name]"
+                                :disabled="isOptionDisabled(o)"
+                                class="w-3.5 h-3.5 rounded border-default accent-primary flex-shrink-0"
+                            />
+                            <span class="truncate">{{ o.name }}</span>
+                            <span v-if="isOptionDisabled(o)" class="text-[10px] text-amber-500" aria-hidden="true">⚠</span>
+                        </label>
+                    </div>
                 </div>
-                <div v-for="(flag, idx) in state.customFlags" :key="idx" class="flex items-center gap-2 mb-1">
-                    <UInput v-model="flag.name" placeholder="ENABLE_..." size="sm" class="w-56" />
-                    <span class="text-xs">=</span>
-                    <UInput v-model="flag.value" placeholder="значение" size="sm" class="w-56" />
-                    <UButton size="xs" variant="ghost" icon="i-lucide-x" @click="removeCustomFlag(idx)" />
+
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-sm font-semibold">ENABLE-флаги</span>
+                        <UButton size="xs" variant="outline" @click="addCustomFlag">+ ENABLE-флаг</UButton>
+                    </div>
+                    <div v-for="(flag, idx) in state.customFlags" :key="idx" class="flex items-center gap-2 mb-1">
+                        <UInput v-model="flag.name" placeholder="ENABLE_..." size="sm" class="w-56" />
+                        <span class="text-xs">=</span>
+                        <UInput v-model="flag.value" placeholder="значение" size="sm" class="w-56" />
+                        <UButton size="xs" variant="ghost" icon="i-lucide-x" @click="removeCustomFlag(idx)" />
+                    </div>
+                    <div v-if="state.customFlags.length === 0" class="text-xs text-muted">
+                        Пока не добавлено ни одного ENABLE-флага.
+                    </div>
                 </div>
             </div>
 
@@ -153,7 +180,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import {
     collectEzBetaOptions,
     EZBETA_OSD_NAMES,
@@ -174,6 +201,9 @@ interface Props {
 const props = defineProps<Props>();
 const { state } = props;
 const onDetectBoard = props.onDetectBoard;
+
+// --- Сворачиваемость экспертного блока ---
+const showExpert = ref(false);
 
 const versionOptions = computed(() =>
     state.releases.map((r) => ({
@@ -206,14 +236,10 @@ const telemetryOptions = computed(() => {
     const compatible = allowed.length
         ? ezBetaGroupOptions("telemetry").filter((o) => allowed.includes(o.name))
         : ezBetaGroupOptions("telemetry"); // fallback для будущих радио
-    return [
-        { label: "Не выбрано", value: null },
-        ...compatible.map(toOption),
-    ];
+    return [{ label: "Не выбрано", value: null }, ...compatible.map(toOption)];
 });
 const osdOptions = computed(() =>
-    EZBETA_OSD_NAMES
-        .map((n) => findEzBetaOption(n))
+    EZBETA_OSD_NAMES.map((n) => findEzBetaOption(n))
         .filter((o): o is EzBetaOption => !!o)
         .map(toOption),
 );
@@ -239,6 +265,56 @@ const telemetryHint = computed(() => {
             return "";
     }
 });
+
+// ============================================================
+//  Ограничения по requires
+// ============================================================
+
+/** Проверка, что для опции o выполнены все её requires. */
+function requiresSatisfied(o: EzBetaOption): boolean {
+    if (!o.requires) return true;
+    switch (o.requires) {
+        case "GPS":
+            return !!state.selectedOther.GPS;
+        case "OSD":
+            return !!state.selectedOsd;
+        case "GPS или BARO":
+            return !!(state.selectedOther.GPS || state.selectedOther.BARO);
+        case "GPS или OPTICALFLOW":
+            return !!(state.selectedOther.GPS || state.selectedOther.OPTICALFLOW);
+        case "CRSF":
+            return state.selectedRadio === "CRSF";
+        case "DSHOT_TELEMETRY":
+            return state.selectedMotor === "DSHOT";
+        case "плата со встроенным SPI ELRS": {
+            // Если у targets есть признак встроенного ELRS — уважаем его,
+            // иначе не блокируем (нельзя проверить на этом уровне).
+            const t = state.targets as unknown as
+                | { features?: { spiElrs?: boolean } }
+                | undefined;
+            return t?.features?.spiElrs !== false;
+        }
+        default:
+            // Неизвестное условие — не блокируем, чтобы не «залипнуть» навсегда.
+            return true;
+    }
+}
+
+function isOptionDisabled(o: EzBetaOption): boolean {
+    return !requiresSatisfied(o);
+}
+
+/** Текст подсказки в title для чекбокса. */
+function optionTitle(o: EzBetaOption): string {
+    const base = o.name + ezBetaHintText(o);
+    if (!o.requires) return base;
+    if (requiresSatisfied(o)) return base;
+    return `${base}\nДля включения этой настройки в сборку необходимо выставить ${o.requires}`;
+}
+
+// ============================================================
+//  Превью / служебные действия
+// ============================================================
 
 const optionsPreview = computed(() => {
     try {
@@ -271,11 +347,15 @@ function clearLog() {
     state.statusLog.splice(0, state.statusLog.length);
 }
 
+// ============================================================
+//  Watchers
+// ============================================================
+
+// При смене radio следим за совместимостью телеметрии (как было).
 watch(
     [() => props.state.selectedRadio, telemetryMode],
     () => {
         if (telemetryMode.value !== "external") {
-            // Встроенная / отсутствующая телеметрия — внешний слот не нужен.
             props.state.selectedTelemetry = "";
             return;
         }
@@ -289,5 +369,31 @@ watch(
         }
     },
     { immediate: true },
+);
+
+// Автоснятие «осиротевших» флагов при потере зависимостей.
+// Если пользователь снял GPS/OSD/CRSF/DSHOT после того, как уже включил
+// зависящую опцию, — снимаем её, чтобы конфиг оставался валидным.
+watch(
+    () => [
+        state.selectedRadio,
+        state.selectedOsd,
+        state.selectedMotor,
+        state.selectedOther.GPS,
+        state.selectedOther.BARO,
+        state.selectedOther.OPTICALFLOW,
+    ],
+    () => {
+        for (const [name, on] of Object.entries(state.selectedOther)) {
+            if (!on) continue;
+            const opt = findEzBetaOption(name);
+            if (opt && !requiresSatisfied(opt)) state.selectedOther[name] = false;
+        }
+        for (const [name, on] of Object.entries(state.selectedExpert)) {
+            if (!on) continue;
+            const opt = findEzBetaOption(name);
+            if (opt && !requiresSatisfied(opt)) state.selectedExpert[name] = false;
+        }
+    },
 );
 </script>
