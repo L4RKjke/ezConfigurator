@@ -2117,6 +2117,362 @@
                     ]
                 }
             }
+        },
+        {
+            "id": "beastfpv-1-7-2-3ghz-32ch-10w",
+            "name": "BEASTFPV 1.7-2.3GHz 32CH 10W",
+            "photo": "photos/beastfpv-1-7-2-3ghz-32ch-10w.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "BEASTFPV 1.7-2.3GHz 32CH 10W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND-A",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1740,
+                                1760,
+                                1780,
+                                1800,
+                                1820,
+                                1840,
+                                1860,
+                                1880
+                            ]
+                        },
+                        {
+                            "name": "BAND-B",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1900,
+                                1920,
+                                1940,
+                                1960,
+                                1980,
+                                2000,
+                                2020,
+                                2040
+                            ]
+                        },
+                        {
+                            "name": "BAND-C",
+                            "letter": "C",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                2060,
+                                2080,
+                                2100,
+                                2120,
+                                2140,
+                                2160,
+                                2180,
+                                2200
+                            ]
+                        },
+                        {
+                            "name": "BAND-D",
+                            "letter": "D",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                2220,
+                                2240,
+                                2260,
+                                2280,
+                                2300,
+                                2320,
+                                2340,
+                                2360
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25 "
+                        },
+                        {
+                            "value": 100,
+                            "label": "3W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "10W"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "beastfpv-1-7-2-3ghz-32ch-10w-podmenka",
+            "name": "BEASTFPV 1.7-2.3GHz 32CH 10W - подменка",
+            "photo": "photos/beastfpv-1-7-2-3ghz-32ch-10w-podmenka.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "BEASTFPV 1.7-2.3GHz 32CH 10W - подменка",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND-A",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5201,
+                                5202,
+                                5203,
+                                5204,
+                                5205,
+                                5206,
+                                5207,
+                                5208
+                            ]
+                        },
+                        {
+                            "name": "BAND-B",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5209,
+                                5210,
+                                5211,
+                                5212,
+                                5213,
+                                5214,
+                                5215,
+                                5216
+                            ]
+                        },
+                        {
+                            "name": "BAND-C",
+                            "letter": "C",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5217,
+                                5218,
+                                5219,
+                                5220,
+                                5221,
+                                5222,
+                                5223,
+                                5224
+                            ]
+                        },
+                        {
+                            "name": "BAND-D",
+                            "letter": "D",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5225,
+                                5226,
+                                5227,
+                                5228,
+                                5229,
+                                5230,
+                                5231,
+                                5232
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25 "
+                        },
+                        {
+                            "value": 100,
+                            "label": "3W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "10W"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "fpv-3-3-ghz-32ch-5w",
+            "name": "FPV 3.3 GHz 32CH 5W",
+            "photo": "photos/fpv-3-3-ghz-32ch-5w.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "FPV 3.3 GHz 32CH 5W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "3330-B",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                3330,
+                                3350,
+                                3370,
+                                3390,
+                                3410,
+                                3430,
+                                3450,
+                                3470
+                            ]
+                        },
+                        {
+                            "name": "3340-B",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                3340,
+                                3360,
+                                3380,
+                                3400,
+                                3420,
+                                3440,
+                                3460,
+                                3480
+                            ]
+                        },
+                        {
+                            "name": "3170-B",
+                            "letter": "C",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                3170,
+                                3190,
+                                3210,
+                                3230,
+                                3250,
+                                3270,
+                                3290,
+                                3310
+                            ]
+                        },
+                        {
+                            "name": "3060-B",
+                            "letter": "D",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                3060,
+                                3080,
+                                3100,
+                                3120,
+                                3140,
+                                3160,
+                                3180,
+                                3200
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25 "
+                        },
+                        {
+                            "value": 100,
+                            "label": "3W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "5W"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "fpv-3-3-ghz-32ch-5w-podmenka",
+            "name": "FPV 3.3 GHz 32CH 5W - подменка",
+            "photo": "photos/fpv-3-3-ghz-32ch-5w-podmenka.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "FPV 3.3 GHz 32CH 5W - подменка",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND_A  ",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5201,
+                                5202,
+                                5203,
+                                5204,
+                                5205,
+                                5206,
+                                5207,
+                                5208
+                            ]
+                        },
+                        {
+                            "name": "BAND_B  ",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5209,
+                                5210,
+                                5211,
+                                5212,
+                                5213,
+                                5214,
+                                5215,
+                                5216
+                            ]
+                        },
+                        {
+                            "name": "BAND_C  ",
+                            "letter": "C",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5217,
+                                5218,
+                                5219,
+                                5220,
+                                5221,
+                                5222,
+                                5223,
+                                5224
+                            ]
+                        },
+                        {
+                            "name": "BAND_D  ",
+                            "letter": "D",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5225,
+                                5226,
+                                5227,
+                                5228,
+                                5229,
+                                5230,
+                                5231,
+                                5232
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25 "
+                        },
+                        {
+                            "value": 100,
+                            "label": "3W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "10W"
+                        }
+                    ]
+                }
+            }
         }
     ]
 }
