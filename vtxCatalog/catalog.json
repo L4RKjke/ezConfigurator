@@ -3122,6 +3122,274 @@
                     ]
                 }
             }
+        },
+        {
+            "id": "beastfpv-1-7-2-3ghz-56ch-10w",
+            "name": "BEASTFPV 1.7-2.3GHz 56CH 10W",
+            "photo": "photos/beastfpv-1-7-2-3ghz-56ch-10w.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "BEASTFPV 1.7-2.3GHz 56CH 10W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "Group1(FR1)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1520,
+                                1540,
+                                1560,
+                                1580,
+                                1600,
+                                1620,
+                                1640,
+                                1660
+                            ]
+                        },
+                        {
+                            "name": "Group2(FR2)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1680,
+                                1700,
+                                1720,
+                                1740,
+                                1760,
+                                1780,
+                                1800,
+                                1820
+                            ]
+                        },
+                        {
+                            "name": "Group3(FR3)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1840,
+                                1860,
+                                1880,
+                                1900,
+                                1920,
+                                1940,
+                                1960,
+                                1980
+                            ]
+                        },
+                        {
+                            "name": "Group4(FR4)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                2000,
+                                2020,
+                                2040,
+                                2060,
+                                2080,
+                                2100,
+                                2120,
+                                2140
+                            ]
+                        },
+                        {
+                            "name": "Group5(FR5)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                2160,
+                                2180,
+                                2200,
+                                2220,
+                                2240,
+                                2260,
+                                2280,
+                                2300
+                            ]
+                        },
+                        {
+                            "name": "Group6(FR6)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                2320,
+                                2340,
+                                2360,
+                                2380,
+                                2400,
+                                2420,
+                                2440,
+                                2460
+                            ]
+                        },
+                        {
+                            "name": "Group7(FR7)",
+                            "letter": "",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1590,
+                                1710,
+                                1830,
+                                1950,
+                                2070,
+                                2190,
+                                2310,
+                                2430
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "25 "
+                        },
+                        {
+                            "value": 100,
+                            "label": "3W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "10W"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "beastfpv-1-7-2-3ghz-56ch-10w-podmenka",
+            "name": "BEASTFPV 1.7-2.3GHz 56CH 10W - подменка",
+            "photo": "photos/beastfpv-1-7-2-3ghz-56ch-10w-podmenka.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "BEASTFPV 1.7-2.3GHz 56CH 10W - подменка",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND_A  ",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5201,
+                                5202,
+                                5203,
+                                5204,
+                                5205,
+                                5206,
+                                5207,
+                                5208
+                            ]
+                        },
+                        {
+                            "name": "BAND_B  ",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5209,
+                                5210,
+                                5211,
+                                5212,
+                                5213,
+                                5214,
+                                5215,
+                                5216
+                            ]
+                        },
+                        {
+                            "name": "BAND_E  ",
+                            "letter": "E",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5217,
+                                5218,
+                                5219,
+                                5220,
+                                5221,
+                                5222,
+                                5223,
+                                5224
+                            ]
+                        },
+                        {
+                            "name": "BAND_F  ",
+                            "letter": "F",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5225,
+                                5226,
+                                5227,
+                                5228,
+                                5229,
+                                5230,
+                                5231,
+                                5232
+                            ]
+                        },
+                        {
+                            "name": "BAND_R  ",
+                            "letter": "R",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5233,
+                                5234,
+                                5235,
+                                5236,
+                                5237,
+                                5238,
+                                5239,
+                                5240
+                            ]
+                        },
+                        {
+                            "name": "BAND_H  ",
+                            "letter": "H",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5241,
+                                5242,
+                                5243,
+                                5244,
+                                5245,
+                                5246,
+                                5247,
+                                5248
+                            ]
+                        },
+                        {
+                            "name": "BAND_L  ",
+                            "letter": "L",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5249,
+                                5250,
+                                5251,
+                                5252,
+                                5253,
+                                5254,
+                                5255,
+                                5256
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "1  "
+                        },
+                        {
+                            "value": 100,
+                            "label": "2  "
+                        },
+                        {
+                            "value": 600,
+                            "label": "3  "
+                        }
+                    ]
+                }
+            }
         }
     ]
 }
