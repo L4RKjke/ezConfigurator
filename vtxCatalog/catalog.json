@@ -2913,6 +2913,215 @@
                     ]
                 }
             }
+        },
+        {
+            "id": "beastfpv-4-9-6-1ghz-96ch-10w",
+            "name": "BEASTFPV 4.9-6.1GHz 96CH 10W",
+            "photo": "photos/beastfpv-4-9-6-1ghz-96ch-10w.webp",
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "BEASTFPV 4.9-6.1GHz 96CH 10W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND_A  ",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5865,
+                                5845,
+                                5825,
+                                5805,
+                                5785,
+                                5765,
+                                5745,
+                                5725
+                            ]
+                        },
+                        {
+                            "name": "BAND_B  ",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5733,
+                                5752,
+                                5771,
+                                5790,
+                                5809,
+                                5828,
+                                5847,
+                                5866
+                            ]
+                        },
+                        {
+                            "name": "BAND_E  ",
+                            "letter": "E",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5705,
+                                5685,
+                                5665,
+                                5645,
+                                5885,
+                                5905,
+                                5925,
+                                5945
+                            ]
+                        },
+                        {
+                            "name": "BAND_F  ",
+                            "letter": "F",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5740,
+                                5760,
+                                5780,
+                                5800,
+                                5820,
+                                5840,
+                                5860,
+                                5880
+                            ]
+                        },
+                        {
+                            "name": "BAND_R",
+                            "letter": "R",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5658,
+                                5695,
+                                5732,
+                                5769,
+                                5806,
+                                5843,
+                                5880,
+                                5917
+                            ]
+                        },
+                        {
+                            "name": "BAND_P",
+                            "letter": "P",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5362,
+                                5399,
+                                5436,
+                                5473,
+                                5510,
+                                5547,
+                                5584,
+                                5621
+                            ]
+                        },
+                        {
+                            "name": "BAND_L  ",
+                            "letter": "L",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5325,
+                                5348,
+                                5366,
+                                5384,
+                                5405,
+                                5420,
+                                5438,
+                                5456
+                            ]
+                        },
+                        {
+                            "name": "BAND_U  ",
+                            "letter": "U",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5474,
+                                5492,
+                                5510,
+                                5528,
+                                5546,
+                                5564,
+                                5582,
+                                5600
+                            ]
+                        },
+                        {
+                            "name": "BAND_O  ",
+                            "letter": "O",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5653,
+                                5693,
+                                5733,
+                                5773,
+                                5813,
+                                5853,
+                                5893,
+                                5933
+                            ]
+                        },
+                        {
+                            "name": "BAND_H  ",
+                            "letter": "H",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                4990,
+                                5020,
+                                5050,
+                                5080,
+                                5110,
+                                5140,
+                                5170,
+                                5200
+                            ]
+                        },
+                        {
+                            "name": "BAND_T  ",
+                            "letter": "T",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                4884,
+                                4921,
+                                4958,
+                                4995,
+                                5032,
+                                5069,
+                                5099,
+                                5129
+                            ]
+                        },
+                        {
+                            "name": "BAND_N  ",
+                            "letter": "N",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                5950,
+                                5965,
+                                5980,
+                                5995,
+                                6010,
+                                6025,
+                                6040,
+                                6055
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 25,
+                            "label": "20 "
+                        },
+                        {
+                            "value": 100,
+                            "label": "5W"
+                        },
+                        {
+                            "value": 600,
+                            "label": "10W "
+                        }
+                    ]
+                }
+            }
         }
     ]
 }
