@@ -2298,12 +2298,12 @@
         },
         {
             "id": "fpv-3-3-ghz-32ch-5w",
-            "name": "FPV 3.3 GHz 32CH 5W",
+            "name": "BEASTFPV 3.3 GHz 32CH 5W",
             "photo": "photos/fpv-3-3-ghz-32ch-5w.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
-                "description": "FPV 3.3 GHz 32CH 5W",
+                "description": "BEASTFPV 3.3 GHz 32CH 5W",
                 "version": "1.0",
                 "vtx_table": {
                     "bands_list": [
@@ -2387,12 +2387,12 @@
         },
         {
             "id": "fpv-3-3-ghz-32ch-5w-podmenka",
-            "name": "FPV 3.3 GHz 32CH 5W - подменка",
+            "name": "BEASTFPV 3.3 GHz 32CH 5W - подменка",
             "photo": "photos/fpv-3-3-ghz-32ch-5w-podmenka.webp",
             "vtx_band": 1,
             "vtx_channel": 1,
             "table": {
-                "description": "FPV 3.3 GHz 32CH 5W - подменка",
+                "description": "BEASTFPV 3.3 GHz 32CH 5W - подменка",
                 "version": "1.0",
                 "vtx_table": {
                     "bands_list": [
