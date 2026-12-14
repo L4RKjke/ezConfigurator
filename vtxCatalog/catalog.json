@@ -3706,6 +3706,126 @@
                     ]
                 }
             }
+        },
+        {
+            "id": "skyzone-vt1225-2-5w",
+            "name": "SKYZONE VT1225 2.5W",
+            "photo": null,
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "SKYZONE VT1225 2.5W",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "SKYZONEA",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1080,
+                                1120,
+                                1160,
+                                1200,
+                                1240,
+                                1280,
+                                1320,
+                                1360
+                            ]
+                        },
+                        {
+                            "name": "SKYZONEB",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                960,
+                                980,
+                                1000,
+                                1020,
+                                1040,
+                                1258,
+                                1380,
+                                1400
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 1,
+                            "label": "25"
+                        },
+                        {
+                            "value": 2,
+                            "label": "800"
+                        },
+                        {
+                            "value": 3,
+                            "label": "HIG"
+                        },
+                        {
+                            "value": 4,
+                            "label": "MAX"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "sudoplatov-1-2",
+            "name": "Sudoplatov 1.2",
+            "photo": null,
+            "vtx_band": 1,
+            "vtx_channel": 1,
+            "table": {
+                "description": "Sudoplatov 1.2",
+                "version": "1.0",
+                "vtx_table": {
+                    "bands_list": [
+                        {
+                            "name": "BAND_A",
+                            "letter": "A",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1040,
+                                1080,
+                                1120,
+                                1160,
+                                1200,
+                                1240,
+                                1280,
+                                1320
+                            ]
+                        },
+                        {
+                            "name": "BAND_B",
+                            "letter": "B",
+                            "is_factory_band": false,
+                            "frequencies": [
+                                1360,
+                                1400
+                            ]
+                        }
+                    ],
+                    "powerlevels_list": [
+                        {
+                            "value": 1,
+                            "label": "AUTO"
+                        },
+                        {
+                            "value": 2,
+                            "label": "MIN"
+                        },
+                        {
+                            "value": 3,
+                            "label": "MID"
+                        },
+                        {
+                            "value": 4,
+                            "label": "MAX"
+                        }
+                    ]
+                }
+            }
         }
     ]
 }
